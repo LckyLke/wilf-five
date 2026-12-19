@@ -1,0 +1,13 @@
+name = "wilfFive"
+version = "1.0.0"
+defaultTargets = ["Wilf"]
+license = "Apache-2.0"
+description = "A Lean 4 proof of Wilf's conjecture for embedding dimension five"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Wilf"

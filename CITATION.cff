@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it as below."
+title: "A Lean 4 proof of Wilf's conjecture for embedding dimension five"
+authors:
+  - family-names: "Friedrichs"
+    given-names: "Luke"
+license: Apache-2.0
+version: 1.0.0
+type: software
+repository-code: "https://github.com/LckyLke/wilf-five"
