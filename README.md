@@ -109,3 +109,15 @@ under the author’s direction. The formal checks are reproducible locally.
 No independent human review is claimed.
 
 The [Palomar branch](https://github.com/LckyLke/wilf-five/tree/palomar) adds the comparison files and submission metadata.
+
+## Palomar comparison
+
+This branch adds an isolated [Challenge](Challenge.lean), a
+[Solution](Solution.lean), the [Comparator configuration](comparator.json)
+and [formalization metadata](formalization.yaml). The only `sorry` is the
+intentional placeholder for the statement in the Challenge. The solution
+imports the proof directly and does not import the Challenge.
+
+After building, run `lake comparator --paranoid` with Bubblewrap available.
+The configured comparison covers `Wilf.wilf_five_plain`. The stronger bound
+is checked by the project build and axiom audit.

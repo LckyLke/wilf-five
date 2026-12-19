@@ -1,0 +1,123 @@
+version: "v0.4"
+
+project:
+  name: "A Lean 4 proof of Wilf’s conjecture for embedding dimension five"
+  description: >-
+    Let S be a numerical semigroup of embedding dimension e, conductor c
+    and multiplicity m. Write L for the set of its elements strictly below c.
+    This project proves Wilf’s inequality c ≤ e |L| for e ≤ 5. The proof for
+    e = 5 establishes the stronger estimate 250 (5 |L| − c) ≥ m − 237, which
+    gives strict inequality for m ≥ 238. The statement selected for comparison
+    uses only Lean and Mathlib definitions. It covers every generating set A
+    of at most five natural numbers and uses the actual cardinality of A.
+  authors: ["Luke Friedrichs"]
+  responsible_maintainers: ["Luke Friedrichs"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [20M14, 11D07]
+
+sources:
+  - title: "A Circle-of-Lights Algorithm for the Money-Changing Problem"
+    authors: ["Herbert S. Wilf"]
+    type: paper
+    id: "doi:10.2307/2320864"
+    relationship: adapts
+    note: >-
+      The source poses the general question. This development proves the
+      restriction to at most five minimal generators and derives an explicit
+      multiplicity bound in the case of five generators.
+  - title: "A graph-theoretic approach to Wilf’s conjecture"
+    authors: ["Shalom Eliahou"]
+    type: paper
+    id: "arXiv:1909.03699"
+    relationship: formalizes
+    note: >-
+      Wilf/ThreeE.lean contains a proof of the result for m ≤ 3e,
+      reused here for m ≤ 15 when e = 5.
+  - title: "An asymptotic result concerning a question of Wilf"
+    authors: ["Alex Zhai"]
+    type: paper
+    id: "arXiv:1111.2779"
+    relationship: background
+    note: "Apéry sets and downward closed sets of exponent vectors."
+  - title: "Variants on a question of Wilf"
+    authors: ["Michael Hellus", "Anton Rechenauer", "Rolf Waldi"]
+    type: paper
+    id: "arXiv:1804.06141"
+    relationship: background
+    note: "Weighted exponent vectors in the study of Wilf’s question."
+
+  - title: "A verification of Wilf’s conjecture up to genus 100"
+    authors: ["Manuel Delgado", "Shalom Eliahou", "Jean Fromentin"]
+    type: paper
+    id: "arXiv:2310.07742"
+    relationship: background
+    note: "The README compares the scope with earlier bounded-genus computations."
+  - title: "A proof of Wilf’s conjecture and its equality case for (almost) every numerical semigroup"
+    authors: ["Yotam Svoray"]
+    type: paper
+    id: "arXiv:2612.15621"
+    relationship: background
+    note: "The README distinguishes the number of generators below the conductor from the total number."
+
+related_formalizations:
+  - id: "https://github.com/LckyLke/wilf-four/tree/0566191b81ccbfe851b21a0706d9224ff54cf76f"
+    relationship: builds-on
+    note: >-
+      This project includes the earlier numerical semigroup library and
+      proofs through embedding dimension four. Wilf/Five and
+      Wilf/WilfFiveAll.lean extend the argument to five generators.
+
+status:
+  scope: >-
+    The compared theorem is Wilf.wilf_five_plain. The quantitative estimate
+    is proved separately as Wilf.NumSgp.wilf_five_bound. The counts below
+    refer to the solution. Challenge.lean contains a single statement hole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents assisted with the mathematical argument, numerical
+        exploration, coefficient search and Lean implementation. The
+        five-generator formalization uses exact integer data. Lean checks
+        the finite tests by kernel reduction and proves the extension to
+        arbitrary lengths by induction.
+      prompting_notes: >-
+        The author directed the project, including the search for uniform
+        length bounds and the goal of a self-contained Lean proof.
+  notes: >-
+    The model listed above completed the five-generator formalization.
+    A full model history for the earlier research and reused code is unavailable.
+
+fidelity:
+  divergences: >-
+    The theorem permits a nonminimal generating set and bounds the conductor
+    using its cardinality. A minimal generating set recovers the conjectured
+    coefficient exactly.
+
+review:
+  status: unchecked
+  notes: >-
+    Lean checked the proofs. No independent human review is claimed.
+
+alignment:
+  namespace: Wilf
+  statements:
+    - source: "Wilf’s conjecture for embedding dimension at most five"
+      lean: Wilf.wilf_five_plain
+      module: Wilf.WilfFiveAll
+      status: proved
+      note: >-
+        The additive closure of A is the semigroup. Its finite complement
+        gives cofiniteness, IsLeast fixes the conductor, and the filtered
+        range counts exactly the elements below the conductor.
+
+acknowledgements: "Lean 4, Mathlib and the earlier wilf-four project."

@@ -1,6 +1,6 @@
 name = "wilfFive"
 version = "1.0.0"
-defaultTargets = ["Wilf"]
+defaultTargets = ["Wilf", "Challenge", "Solution"]
 license = "Apache-2.0"
 description = "A Lean 4 proof of Wilf's conjecture for embedding dimension five"
 
@@ -11,3 +11,9 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Wilf"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
