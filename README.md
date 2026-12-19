@@ -79,6 +79,25 @@ external certificate generator, optimizer or Python program.
    [WilfFiveAll.lean](Wilf/WilfFiveAll.lean) applies it and combines the result
    with the lower-dimensional cases.
 
+## Relation to earlier work
+
+[Wilf’s original question](https://doi.org/10.2307/2320864) concerns the
+number of gaps $g$ and the conductor. Since $|L|=c-g$, the form
+$c\le e(c-g)$ is equivalent to the inequality used here.
+[Zhai](https://arxiv.org/abs/1111.2779) and
+[Hellus, Rechenauer and Waldi](https://arxiv.org/abs/1804.06141)
+study weighted exponent vectors in this problem.
+[Eliahou](https://arxiv.org/abs/1909.03699) proves the range $m\le 3e$,
+which supplies the small-multiplicity case of the present argument.
+
+[Delgado, Eliahou and Fromentin](https://arxiv.org/abs/2310.07742)
+verified Wilf’s inequality up to genus 100.
+[Svoray’s preprint](https://arxiv.org/abs/2612.15621) gives a finite reduction
+for the general conjecture and treats semigroups with at most four minimal
+generators below the conductor. The five-generator theorem here also covers
+the situation where all five minimal generators lie below the conductor,
+with no genus bound. This project makes no claim of priority.
+
 ## Provenance
 
 This repository includes the numerical semigroup library and lower-dimensional
@@ -88,3 +107,5 @@ The five-generator development is in [Wilf/Five](Wilf/Five) and
 mathematical argument, search for the coefficients and write the Lean code
 under the author’s direction. The formal checks are reproducible locally.
 No independent human review is claimed.
+
+The [Palomar branch](https://github.com/LckyLke/wilf-five/tree/palomar) adds the comparison files and submission metadata.
