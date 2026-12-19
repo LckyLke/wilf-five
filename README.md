@@ -121,3 +121,7 @@ imports the proof directly and does not import the Challenge.
 After building, run `lake comparator --paranoid` with Bubblewrap available.
 The configured comparison covers `Wilf.wilf_five_plain`. The stronger bound
 is checked by the project build and axiom audit.
+
+Pushes to this branch also run the [Palomar mechanical preflight](.github/workflows/palomar.yml)
+on GitHub Actions against the pushed commit. This check is advisory.
+Registration and editorial review require a separate submission.
